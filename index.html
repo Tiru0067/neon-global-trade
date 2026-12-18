@@ -16,12 +16,13 @@
       href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap"
     />
     <link rel="stylesheet" href="css/styles.css" />
+    <link rel="stylesheet" href="css/home.css" />
   </head>
   <body>
     <a class="skip-link" href="#main-content">Skip to main content</a>
 
     <!-- 1. Corporate Header & Navigation -->
-    <header id="site-header" class="site-header">
+    <header id="site-header" class="site-header site-header--transparent">
       <div class="header-inner">
         <a
           class="brand-link"
@@ -101,7 +102,380 @@
 
     <main id="main-content">
       <!-- 2. Global Trade Hero Section (Section 2) -->
-      <section id="hero" aria-label="Global Trade Hero"></section>
+      <section id="hero" class="hero-section" aria-label="Global Trade Hero">
+        <div class="hero-media" aria-hidden="true">
+          <video
+            id="hero-video"
+            class="hero-video"
+            autoplay
+            muted
+            loop
+            playsinline
+            preload="auto"
+          >
+            <source src="assets/videos/hero.mp4" type="video/mp4" />
+          </video>
+          <div class="hero-scrim"></div>
+        </div>
+
+        <div class="hero-container">
+          <div class="hero-grid">
+            <!-- Left Column: Headline, Intro, CTAs & Service Highlights -->
+            <div class="hero-content">
+              <div class="hero-intro">
+                <p class="hero-eyebrow">
+                  <span class="hero-eyebrow-dot" aria-hidden="true"></span>
+                  <span>Global Export &bull; Import &bull; Supply Chain</span>
+                </p>
+
+                <h1 class="hero-title">
+                  <span class="hero-title-line">Connecting Markets.</span>
+                  <span class="hero-title-line hero-title-line--accent"
+                    >Delivering Beyond Borders.</span
+                  >
+                </h1>
+
+                <p class="hero-subtitle">
+                  Your global trade partner for reliable sourcing, seamless
+                  import and export operations, and efficient supply chain
+                  solutions.
+                </p>
+
+                <div class="hero-actions">
+                  <a class="hero-btn hero-btn--primary" href="#enquiry">
+                    <span>Request a Quote</span>
+                    <svg viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                      <path
+                        d="M3.5 8H12.5M12.5 8L8.5 4M12.5 8L8.5 12"
+                        stroke="currentColor"
+                        stroke-width="1.75"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                      />
+                    </svg>
+                  </a>
+                  <a class="hero-btn hero-btn--secondary" href="#services">
+                    <span>Explore Services</span>
+                  </a>
+                </div>
+              </div>
+
+              <ul class="hero-highlights" aria-label="Core trade capabilities">
+                <li class="hero-highlight-item">
+                  <svg
+                    class="hero-highlight-icon"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.9"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="M12 2L2 7l10 5 10-5-10-5Z" />
+                    <path d="M2 17l10 5 10-5" />
+                    <path d="M2 12l10 5 10-5" />
+                  </svg>
+                  <div>
+                    <strong>Export Operations</strong>
+                    <span>Compliance &amp; outbound cargo</span>
+                  </div>
+                </li>
+                <li class="hero-highlight-item">
+                  <svg
+                    class="hero-highlight-icon"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.9"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <circle cx="12" cy="12" r="10" />
+                    <path d="M2 12h20" />
+                    <path
+                      d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10Z"
+                    />
+                  </svg>
+                  <div>
+                    <strong>Import &amp; Sourcing</strong>
+                    <span>Verified suppliers &amp; customs</span>
+                  </div>
+                </li>
+                <li class="hero-highlight-item">
+                  <svg
+                    class="hero-highlight-icon"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.9"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <rect x="1" y="3" width="15" height="13" rx="2" />
+                    <path d="M16 8h4l3 3v5h-7V8Z" />
+                    <circle cx="5.5" cy="18.5" r="2.5" />
+                    <circle cx="18.5" cy="18.5" r="2.5" />
+                  </svg>
+                  <div>
+                    <strong>Global Logistics</strong>
+                    <span>Warehousing &amp; tracking</span>
+                  </div>
+                </li>
+              </ul>
+            </div>
+
+            <!-- Right Column: Interactive Trade & Shipment Enquiry Panel -->
+            <div class="hero-panel" aria-labelledby="hero-enquiry-heading">
+              <div class="hero-panel-header">
+                <h2 id="hero-enquiry-heading" class="hero-panel-title">
+                  Trade Enquiry
+                </h2>
+                <p class="hero-panel-subtitle">
+                  Tell us about your trade requirements.
+                </p>
+              </div>
+
+              <form id="hero-enquiry-form" class="hero-enquiry-form" novalidate>
+                <input
+                  type="hidden"
+                  id="hero-transport-mode"
+                  name="transport_mode"
+                  value="Sea Freight"
+                />
+
+                <div
+                  class="mode-selector"
+                  role="radiogroup"
+                  aria-label="Transportation mode"
+                >
+                  <button
+                    type="button"
+                    class="mode-option is-active"
+                    role="radio"
+                    aria-checked="true"
+                    data-mode-value="Sea Freight"
+                    data-hero-mode="sea"
+                  >
+                    <svg
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="1.8"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      aria-hidden="true"
+                    >
+                      <path
+                        d="M2 21c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1 .6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"
+                      />
+                      <path
+                        d="M19.38 20A11.6 11.6 0 0 0 21 14l-9-4-9 4c0 2.9.94 5.34 2.81 7.76"
+                      />
+                      <path d="M19 13V7a2 2 0 0 0-2-2H7a2 2 0 0 0-2 2v6" />
+                      <path d="M12 10v4" />
+                      <path d="M12 2v3" />
+                    </svg>
+                    <span>Sea</span>
+                  </button>
+                  <button
+                    type="button"
+                    class="mode-option"
+                    role="radio"
+                    aria-checked="false"
+                    data-mode-value="Air Freight"
+                    data-hero-mode="air"
+                  >
+                    <svg
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="1.8"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      aria-hidden="true"
+                    >
+                      <path
+                        d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2Z"
+                      />
+                    </svg>
+                    <span>Air</span>
+                  </button>
+                  <button
+                    type="button"
+                    class="mode-option"
+                    role="radio"
+                    aria-checked="false"
+                    data-mode-value="Land Transport"
+                    data-hero-mode="land"
+                  >
+                    <svg
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="1.8"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      aria-hidden="true"
+                    >
+                      <path
+                        d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2"
+                      />
+                      <path d="M15 18H9" />
+                      <path
+                        d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.624l-3.48-4.35A1 1 0 0 0 17.52 8H14"
+                      />
+                      <circle cx="17" cy="18" r="2" />
+                      <circle cx="7" cy="18" r="2" />
+                    </svg>
+                    <span>Land</span>
+                  </button>
+                </div>
+
+                <div class="form-row">
+                  <div class="form-field">
+                    <label for="hero-trade-type">Trade Type</label>
+                    <select id="hero-trade-type" name="trade_type" required>
+                      <option value="" selected disabled>
+                        Select trade type
+                      </option>
+                      <option value="Export">Export</option>
+                      <option value="Import">Import</option>
+                      <option value="Procurement & Sourcing">
+                        Procurement &amp; Sourcing
+                      </option>
+                    </select>
+                  </div>
+
+                  <div class="form-field">
+                    <label for="hero-product-category">Product Category</label>
+                    <select
+                      id="hero-product-category"
+                      name="product_category"
+                      required
+                    >
+                      <option value="" selected disabled>
+                        Select category
+                      </option>
+                      <option value="Agricultural Products">
+                        Agricultural Products
+                      </option>
+                      <option value="Industrial Machinery">
+                        Industrial Machinery
+                      </option>
+                      <option value="Textiles & Garments">
+                        Textiles &amp; Garments
+                      </option>
+                      <option value="Electronics & Electrical">
+                        Electronics &amp; Electrical
+                      </option>
+                      <option value="Raw Materials">Raw Materials</option>
+                      <option value="Consumer Goods">Consumer Goods</option>
+                      <option value="Other Business Goods">
+                        Other Business Goods
+                      </option>
+                    </select>
+                  </div>
+                </div>
+
+                <div class="form-row">
+                  <div class="form-field">
+                    <label for="hero-origin">Origin Country / Port</label>
+                    <input
+                      id="hero-origin"
+                      name="origin"
+                      type="text"
+                      placeholder="Origin seaport or country"
+                      required
+                    />
+                  </div>
+
+                  <div class="form-field">
+                    <label for="hero-destination">Destination / Port</label>
+                    <input
+                      id="hero-destination"
+                      name="destination"
+                      type="text"
+                      placeholder="Destination seaport or country"
+                      required
+                    />
+                  </div>
+                </div>
+
+                <div class="form-field">
+                  <label for="hero-email">Business Email</label>
+                  <input
+                    id="hero-email"
+                    name="email"
+                    type="email"
+                    placeholder="name@company.com"
+                    required
+                  />
+                </div>
+
+                <div
+                  id="hero-form-status"
+                  class="hero-form-status"
+                  role="status"
+                  aria-live="polite"
+                  hidden
+                ></div>
+
+                <button type="submit" class="hero-submit-btn">
+                  <span>Submit Enquiry</span>
+                  <svg viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                    <path
+                      d="M3.5 8H12.5M12.5 8L8.5 4M12.5 8L8.5 12"
+                      stroke="currentColor"
+                      stroke-width="1.75"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    />
+                  </svg>
+                </button>
+              </form>
+            </div>
+          </div>
+        </div>
+
+        <button
+          id="hero-video-toggle"
+          class="hero-video-toggle"
+          type="button"
+          aria-pressed="false"
+          aria-label="Pause background video"
+          title="Pause background video"
+        >
+          <svg
+            class="icon-pause"
+            viewBox="0 0 24 24"
+            fill="currentColor"
+            aria-hidden="true"
+          >
+            <rect x="6" y="4.5" width="4" height="15" rx="1.25" />
+            <rect x="14" y="4.5" width="4" height="15" rx="1.25" />
+          </svg>
+          <svg
+            class="icon-play"
+            viewBox="0 0 24 24"
+            fill="currentColor"
+            aria-hidden="true"
+          >
+            <path
+              d="M7.5 4.8a1 1 0 0 1 1.52-.85l10.2 6.8a1 1 0 0 1 0 1.66l-10.2 6.8A1 1 0 0 1 7.5 18.38V4.8Z"
+            />
+          </svg>
+        </button>
+      </section>
+
+      <!-- TEMPORARY SCROLL TEST CONTAINER — Remove when implementing Section 3+ -->
+      <div
+        id="temp-scroll-test"
+        class="temp-scroll-test"
+        aria-hidden="true"
+      ></div>
 
       <!-- 3. Our Comprehensive Services (Section 3) -->
       <section id="services" aria-label="Our Comprehensive Services"></section>
