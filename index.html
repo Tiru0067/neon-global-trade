@@ -470,15 +470,286 @@
         </button>
       </section>
 
-      <!-- TEMPORARY SCROLL TEST CONTAINER — Remove when implementing Section 3+ -->
-      <div
-        id="temp-scroll-test"
-        class="temp-scroll-test"
-        aria-hidden="true"
-      ></div>
-
       <!-- 3. Our Comprehensive Services (Section 3) -->
-      <section id="services" aria-label="Our Comprehensive Services"></section>
+      <section
+        id="services"
+        class="section-block services-section"
+        aria-labelledby="services-heading"
+      >
+        <div class="section-container">
+          <header class="section-header" data-reveal>
+            <p class="section-eyebrow">
+              <span class="section-eyebrow-dot" aria-hidden="true"></span>
+              <span>Core Trade &amp; Freight Services</span>
+            </p>
+            <h2 id="services-heading" class="section-title">
+              Our Comprehensive Services
+            </h2>
+            <p class="section-subtitle">
+              Integrated freight forwarding, cargo handling, warehousing, and
+              customs coordination designed to keep cross-border trade moving
+              reliably.
+            </p>
+          </header>
+
+          <div class="services-grid">
+            <!-- Service 1: Sea Freight -->
+            <article
+              class="service-card service-card--transport"
+              data-reveal
+              data-reveal-delay="1"
+            >
+              <span class="service-icon" aria-hidden="true">
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path
+                    d="M2 21c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1 .6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"
+                  />
+                  <path
+                    d="M19.38 20A11.6 11.6 0 0 0 21 14l-9-4-9 4c0 2.9.94 5.34 2.81 7.76"
+                  />
+                  <path d="M19 13V7a2 2 0 0 0-2-2H7a2 2 0 0 0-2 2v6" />
+                  <path d="M12 10v4" />
+                  <path d="M12 2v3" />
+                </svg>
+              </span>
+              <h3 class="service-title">Sea Freight</h3>
+              <p class="service-desc">
+                Reliable ocean freight solutions for international shipments,
+                with flexible container options and efficient port-to-port
+                transportation.
+              </p>
+              <ul class="service-points">
+                <li>Full and less-than-container loads (FCL &amp; LCL)</li>
+                <li>Port-to-port and door-to-port shipping</li>
+                <li>Vessel booking and shipment coordination</li>
+              </ul>
+              <a
+                class="service-link"
+                href="#hero-enquiry-heading"
+                data-select-hero-mode="sea"
+              >
+                <span>Enquire About Sea Freight</span>
+                <svg viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                  <path
+                    d="M3.5 8H12.5M12.5 8L8.5 4M12.5 8L8.5 12"
+                    stroke="currentColor"
+                    stroke-width="1.75"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                </svg>
+              </a>
+            </article>
+
+            <!-- Service 2: Air Freight -->
+            <article
+              class="service-card service-card--transport"
+              data-reveal
+              data-reveal-delay="2"
+            >
+              <span class="service-icon" aria-hidden="true">
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path
+                    d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2Z"
+                  />
+                </svg>
+              </span>
+              <h3 class="service-title">Air Freight</h3>
+              <p class="service-desc">
+                Fast and dependable air cargo solutions for urgent, high-value
+                and time-sensitive international shipments.
+              </p>
+              <ul class="service-points">
+                <li>Priority and consolidated air cargo</li>
+                <li>Airport-to-airport transportation</li>
+                <li>Expedited import and export shipments</li>
+              </ul>
+              <a
+                class="service-link"
+                href="#hero-enquiry-heading"
+                data-select-hero-mode="air"
+              >
+                <span>Enquire About Air Freight</span>
+                <svg viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                  <path
+                    d="M3.5 8H12.5M12.5 8L8.5 4M12.5 8L8.5 12"
+                    stroke="currentColor"
+                    stroke-width="1.75"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                </svg>
+              </a>
+            </article>
+
+            <!-- Service 3: Land Transportation -->
+            <article
+              class="service-card service-card--transport"
+              data-reveal
+              data-reveal-delay="3"
+            >
+              <span class="service-icon" aria-hidden="true">
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path
+                    d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2"
+                  />
+                  <path d="M15 18H9" />
+                  <path
+                    d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.624l-3.48-4.35A1 1 0 0 0 17.52 8H14"
+                  />
+                  <circle cx="17" cy="18" r="2" />
+                  <circle cx="7" cy="18" r="2" />
+                </svg>
+              </span>
+              <h3 class="service-title">Land Transportation</h3>
+              <p class="service-desc">
+                Efficient road transport connecting suppliers, ports, warehouses
+                and final delivery destinations.
+              </p>
+              <ul class="service-points">
+                <li>First-mile and last-mile delivery</li>
+                <li>Cross-border road transportation</li>
+                <li>Port-to-warehouse cargo transfers</li>
+              </ul>
+              <a
+                class="service-link"
+                href="#hero-enquiry-heading"
+                data-select-hero-mode="land"
+              >
+                <span>Enquire About Land Transport</span>
+                <svg viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                  <path
+                    d="M3.5 8H12.5M12.5 8L8.5 4M12.5 8L8.5 12"
+                    stroke="currentColor"
+                    stroke-width="1.75"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                </svg>
+              </a>
+            </article>
+
+            <!-- Service 4: Warehousing & Distribution -->
+            <article
+              class="service-card service-card--wide"
+              data-reveal
+              data-reveal-delay="4"
+            >
+              <span class="service-icon" aria-hidden="true">
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path
+                    d="M22 8.35V20a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V8.35A2 2 0 0 1 3.26 6.5l8-3.2a2 2 0 0 1 1.48 0l8 3.2A2 2 0 0 1 22 8.35Z"
+                  />
+                  <path d="M6 18h12" />
+                  <path d="M6 14h12" />
+                  <rect x="6" y="10" width="12" height="12" />
+                </svg>
+              </span>
+              <h3 class="service-title">Warehousing &amp; Distribution</h3>
+              <p class="service-desc">
+                Secure cargo storage, inventory handling and distribution
+                services that keep your supply chain moving.
+              </p>
+              <ul class="service-points">
+                <li>Cargo storage and inventory management</li>
+                <li>Shipment consolidation and handling</li>
+                <li>Regional distribution and dispatch</li>
+              </ul>
+              <a
+                class="service-link"
+                href="#hero-enquiry-heading"
+                data-hero-service="Warehousing &amp; Distribution"
+              >
+                <span>Enquire About Warehousing</span>
+                <svg viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                  <path
+                    d="M3.5 8H12.5M12.5 8L8.5 4M12.5 8L8.5 12"
+                    stroke="currentColor"
+                    stroke-width="1.75"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                </svg>
+              </a>
+            </article>
+
+            <!-- Service 5: Customs Clearance -->
+            <article
+              class="service-card service-card--wide service-card--wide-tablet"
+              data-reveal
+              data-reveal-delay="5"
+            >
+              <span class="service-icon" aria-hidden="true">
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z" />
+                  <path d="m9 12 2 2 4-4" />
+                </svg>
+              </span>
+              <h3 class="service-title">Customs Clearance</h3>
+              <p class="service-desc">
+                Import and export clearance support to simplify customs
+                procedures, manage documentation and reduce potential delays.
+              </p>
+              <ul class="service-points">
+                <li>Import and export customs coordination</li>
+                <li>HS code classification and duty guidance</li>
+                <li>Trade documentation and compliance support</li>
+              </ul>
+              <a
+                class="service-link"
+                href="#hero-enquiry-heading"
+                data-hero-service="Customs Clearance"
+              >
+                <span>Enquire About Customs Clearance</span>
+                <svg viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                  <path
+                    d="M3.5 8H12.5M12.5 8L8.5 4M12.5 8L8.5 12"
+                    stroke="currentColor"
+                    stroke-width="1.75"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                </svg>
+              </a>
+            </article>
+          </div>
+        </div>
+      </section>
 
       <!-- 4. Explore Our Global Product Portfolio (Section 4) -->
       <section

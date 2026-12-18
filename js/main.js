@@ -90,14 +90,16 @@
     });
   }
 
+  const reducedMotionQuery = window.matchMedia(
+    "(prefers-reduced-motion: reduce)"
+  );
+
   // Hero background video readiness & Play/Pause control
   const heroVideo = document.getElementById("hero-video");
   const heroVideoToggle = document.getElementById("hero-video-toggle");
 
   if (heroVideo) {
-    const prefersReducedMotion = window.matchMedia(
-      "(prefers-reduced-motion: reduce)"
-    ).matches;
+    const prefersReducedMotion = reducedMotionQuery.matches;
 
     function markVideoReady() {
       heroVideo.classList.add("is-ready");
@@ -149,6 +151,10 @@
   const heroStatus = document.getElementById("hero-form-status");
   const originInput = document.getElementById("hero-origin");
   const destinationInput = document.getElementById("hero-destination");
+  const enquiryHeading = document.getElementById("hero-enquiry-heading");
+  let setHeroTransportMode = null;
+  let setHeroServiceContext = null;
+  let selectedHeroService = "";
 
   if (modeOptions.length && transportInput) {
     const modeConfig = {
@@ -174,6 +180,13 @@
       if (!config) {
         return;
       }
+      selectedHeroService = "";
+      if (heroStatus && heroStatus.hasAttribute("data-service-notice")) {
+        heroStatus.hidden = true;
+        heroStatus.textContent = "";
+        heroStatus.removeAttribute("data-service-notice");
+        heroStatus.classList.remove("hero-form-status--notice");
+      }
       transportInput.value = config.label;
       if (originInput) {
         originInput.placeholder = config.origin;
@@ -196,6 +209,8 @@
         }
       });
     }
+
+    setHeroTransportMode = selectTransportMode;
 
     modeOptions.forEach(function (btn, index) {
       btn.setAttribute("tabindex", btn.classList.contains("is-active") ? "0" : "-1");
@@ -501,11 +516,26 @@
       });
       heroStatus.hidden = true;
       heroStatus.textContent = "";
+      heroStatus.removeAttribute("data-service-notice");
       heroStatus.classList.remove(
         "hero-form-status--error",
         "hero-form-status--notice"
       );
     }
+
+    setHeroServiceContext = function (serviceName) {
+      clearFieldErrors();
+      selectedHeroService = serviceName || "";
+      if (selectedHeroService) {
+        heroStatus.className = "hero-form-status hero-form-status--notice";
+        heroStatus.setAttribute("data-service-notice", "true");
+        heroStatus.textContent =
+          "Enquiring about " +
+          selectedHeroService +
+          " — complete your trade details below.";
+        heroStatus.hidden = false;
+      }
+    };
 
     function showFormError(field, message) {
       const target = field._customTrigger || field;
@@ -561,12 +591,17 @@
       }
 
       const mode = transportInput ? transportInput.value : "Sea Freight";
+      const subjectLabel = selectedHeroService
+        ? selectedHeroService
+        : tradeType + " (" + mode + ")";
+      const serviceHeader = selectedHeroService
+        ? "Service Enquiry: " + selectedHeroService
+        : "Freight Mode: " + mode;
       const subject = encodeURIComponent(
-        "Neon Trade Enquiry: " + tradeType + " (" + mode + ")"
+        "Neon Trade Enquiry: " + subjectLabel
       );
       const body = encodeURIComponent(
-        "Freight Mode: " +
-          mode +
+        serviceHeader +
           "\nTrade Type: " +
           tradeType +
           "\nProduct Category: " +
@@ -592,5 +627,60 @@
       );
       heroStatus.hidden = false;
     });
+  }
+
+  // Service CTA links that scroll to the Hero enquiry form with appropriate context
+  const serviceCtaLinks = document.querySelectorAll(
+    "[data-select-hero-mode], [data-hero-service]"
+  );
+  if (serviceCtaLinks.length && enquiryHeading) {
+    serviceCtaLinks.forEach(function (trigger) {
+      trigger.addEventListener("click", function (event) {
+        const mode = trigger.getAttribute("data-select-hero-mode");
+        const service = trigger.getAttribute("data-hero-service");
+
+        if (mode && setHeroTransportMode) {
+          setHeroTransportMode(mode, false);
+        } else if (service && setHeroServiceContext) {
+          setHeroServiceContext(service);
+        }
+
+        event.preventDefault();
+        enquiryHeading.scrollIntoView({
+          behavior: reducedMotionQuery.matches ? "auto" : "smooth",
+          block: "start",
+        });
+      });
+    });
+  }
+
+  // Reusable scroll-reveal animations for homepage sections
+  const revealItems = document.querySelectorAll("[data-reveal]");
+  if (revealItems.length) {
+    const reducedMotion = reducedMotionQuery.matches;
+
+    if (!reducedMotion && "IntersectionObserver" in window) {
+      document.documentElement.classList.add("js-reveal");
+
+      const revealObserver = new IntersectionObserver(
+        function (entries, observer) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              entry.target.setAttribute("data-reveal", "revealed");
+              observer.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.14, rootMargin: "0px 0px -40px 0px" }
+      );
+
+      revealItems.forEach(function (item) {
+        revealObserver.observe(item);
+      });
+    } else {
+      revealItems.forEach(function (item) {
+        item.setAttribute("data-reveal", "revealed");
+      });
+    }
   }
 })();
