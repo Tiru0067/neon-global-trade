@@ -1,6 +1,6 @@
 /**
  * Neon — Corporate Export & Import Website
- * Header & Navigation interactions
+ * Header, navigation, and Hero section interactions
  */
 
 (function () {
@@ -89,6 +89,7 @@
       }
     });
   }
+
   // Hero background video readiness & Play/Pause control
   const heroVideo = document.getElementById("hero-video");
   const heroVideoToggle = document.getElementById("hero-video-toggle");
@@ -233,6 +234,22 @@
       });
     }
 
+    function createSvgIcon(className, pathData, strokeWidth) {
+      const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+      svg.setAttribute("class", className);
+      svg.setAttribute("viewBox", "0 0 16 16");
+      svg.setAttribute("fill", "none");
+      svg.setAttribute("aria-hidden", "true");
+      const path = document.createElementNS("http://www.w3.org/2000/svg", "path");
+      path.setAttribute("d", pathData);
+      path.setAttribute("stroke", "currentColor");
+      path.setAttribute("stroke-width", strokeWidth);
+      path.setAttribute("stroke-linecap", "round");
+      path.setAttribute("stroke-linejoin", "round");
+      svg.appendChild(path);
+      return svg;
+    }
+
     function initCustomSelect(selectEl) {
       if (!selectEl) {
         return;
@@ -270,18 +287,11 @@
       const valueSpan = document.createElement("span");
       valueSpan.className = "custom-select-value is-placeholder";
 
-      const chevron = document.createElementNS("http://www.w3.org/2000/svg", "svg");
-      chevron.setAttribute("class", "custom-select-chevron");
-      chevron.setAttribute("viewBox", "0 0 16 16");
-      chevron.setAttribute("fill", "none");
-      chevron.setAttribute("aria-hidden", "true");
-      const chevronPath = document.createElementNS("http://www.w3.org/2000/svg", "path");
-      chevronPath.setAttribute("d", "M4 6l4 4 4-4");
-      chevronPath.setAttribute("stroke", "currentColor");
-      chevronPath.setAttribute("stroke-width", "1.75");
-      chevronPath.setAttribute("stroke-linecap", "round");
-      chevronPath.setAttribute("stroke-linejoin", "round");
-      chevron.appendChild(chevronPath);
+      const chevron = createSvgIcon(
+        "custom-select-chevron",
+        "M4 6l4 4 4-4",
+        "1.75"
+      );
 
       trigger.appendChild(valueSpan);
       trigger.appendChild(chevron);
@@ -314,18 +324,11 @@
         const textSpan = document.createElement("span");
         textSpan.textContent = opt.textContent;
 
-        const checkSvg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
-        checkSvg.setAttribute("class", "custom-select-check");
-        checkSvg.setAttribute("viewBox", "0 0 16 16");
-        checkSvg.setAttribute("fill", "none");
-        checkSvg.setAttribute("aria-hidden", "true");
-        const checkPath = document.createElementNS("http://www.w3.org/2000/svg", "path");
-        checkPath.setAttribute("d", "M3.5 8.5 6.5 11.5 12.5 4.5");
-        checkPath.setAttribute("stroke", "currentColor");
-        checkPath.setAttribute("stroke-width", "1.9");
-        checkPath.setAttribute("stroke-linecap", "round");
-        checkPath.setAttribute("stroke-linejoin", "round");
-        checkSvg.appendChild(checkPath);
+        const checkSvg = createSvgIcon(
+          "custom-select-check",
+          "M3.5 8.5 6.5 11.5 12.5 4.5",
+          "1.9"
+        );
 
         li.appendChild(textSpan);
         li.appendChild(checkSvg);

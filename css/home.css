@@ -128,7 +128,7 @@
   animation: heroFadeUp 620ms var(--ease-out-expo) 120ms both;
 }
 
-/* Primary CTA Buttons */
+/* Primary CTA & Form Submit Buttons */
 .hero-actions {
   display: flex;
   flex-wrap: wrap;
@@ -138,7 +138,8 @@
   animation: heroFadeUp 660ms var(--ease-out-expo) 180ms both;
 }
 
-.hero-btn {
+.hero-btn,
+.hero-submit-btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -156,27 +157,33 @@
     transform var(--transition-fast);
 }
 
-.hero-btn svg {
+.hero-btn svg,
+.hero-submit-btn svg {
   width: 16px;
   height: 16px;
   transition: transform var(--transition-fast);
 }
 
-.hero-btn--primary {
+.hero-btn--primary,
+.hero-submit-btn {
   background-color: var(--color-bg-orange);
   color: var(--color-text-on-orange);
   border: 1px solid var(--color-bg-orange);
 }
 
 .hero-btn--primary:hover,
-.hero-btn--primary:focus-visible {
+.hero-btn--primary:focus-visible,
+.hero-submit-btn:hover,
+.hero-submit-btn:focus-visible {
   background-color: var(--color-bg-orange-hover);
   border-color: var(--color-bg-orange-hover);
   transform: translateY(-1px);
 }
 
 .hero-btn--primary:hover svg,
-.hero-btn--primary:focus-visible svg {
+.hero-btn--primary:focus-visible svg,
+.hero-submit-btn:hover svg,
+.hero-submit-btn:focus-visible svg {
   transform: translateX(3px);
 }
 
@@ -193,7 +200,8 @@
   transform: translateY(-1px);
 }
 
-.hero-btn:active {
+.hero-btn:active,
+.hero-submit-btn:active {
   transform: translateY(0);
 }
 
@@ -366,7 +374,8 @@
 }
 
 .form-field input,
-.form-field select {
+.form-field select,
+.custom-select-trigger {
   width: 100%;
   height: 44px;
   padding: 0 0.875rem;
@@ -399,7 +408,9 @@
 }
 
 .form-field input:focus,
-.form-field select:focus {
+.form-field select:focus,
+.custom-select-trigger:focus,
+.custom-select-trigger[aria-expanded="true"] {
   outline: none;
   border-color: var(--color-accent-orange);
   box-shadow: 0 0 0 3px rgba(234, 88, 12, 0.14);
@@ -431,36 +442,16 @@
 }
 
 .custom-select-trigger {
-  width: 100%;
-  height: 44px;
-  padding: 0 0.875rem;
-  border: 1px solid var(--color-border-strong);
-  border-radius: var(--radius-sm);
-  background-color: var(--color-bg-white);
-  color: var(--color-text-primary);
-  font-family: inherit;
-  font-size: 0.875rem;
   display: inline-flex;
   align-items: center;
   justify-content: space-between;
   gap: 0.5rem;
   text-align: left;
   cursor: pointer;
-  transition:
-    border-color var(--transition-fast),
-    box-shadow var(--transition-fast),
-    background-color var(--transition-fast);
 }
 
 .custom-select-trigger:hover {
   border-color: var(--color-accent-orange);
-}
-
-.custom-select-trigger:focus,
-.custom-select-trigger[aria-expanded="true"] {
-  outline: none;
-  border-color: var(--color-accent-orange);
-  box-shadow: 0 0 0 3px rgba(234, 88, 12, 0.14);
 }
 
 .custom-select-value {
@@ -576,6 +567,8 @@
   margin: 0;
   padding: 0.65rem 0.85rem;
   border-radius: var(--radius-sm);
+  background-color: var(--color-bg-orange-soft);
+  border: 1px solid var(--color-border-orange);
   font-size: 0.8125rem;
   font-weight: 500;
   line-height: 1.45;
@@ -583,14 +576,10 @@
 }
 
 .hero-form-status--error {
-  background-color: var(--color-bg-orange-soft);
-  border: 1px solid var(--color-border-orange);
   color: #b91c1c;
 }
 
 .hero-form-status--notice {
-  background-color: var(--color-bg-orange-soft);
-  border: 1px solid var(--color-border-orange);
   color: var(--color-text-primary);
 }
 
@@ -603,44 +592,9 @@
 
 .hero-submit-btn {
   width: 100%;
-  min-height: 48px;
   margin-top: 0.5rem;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.5rem;
   padding: 0.75rem 1.25rem;
-  border: none;
-  border-radius: var(--radius-sm);
-  background-color: var(--color-bg-orange);
-  color: var(--color-text-on-orange);
-  font-size: 0.9375rem;
-  font-weight: 600;
   cursor: pointer;
-  transition:
-    background-color var(--transition-fast),
-    transform var(--transition-fast);
-}
-
-.hero-submit-btn svg {
-  width: 16px;
-  height: 16px;
-  transition: transform var(--transition-fast);
-}
-
-.hero-submit-btn:hover,
-.hero-submit-btn:focus-visible {
-  background-color: var(--color-bg-orange-hover);
-  transform: translateY(-1px);
-}
-
-.hero-submit-btn:hover svg,
-.hero-submit-btn:focus-visible svg {
-  transform: translateX(3px);
-}
-
-.hero-submit-btn:active {
-  transform: translateY(0);
 }
 
 /* Video Play/Pause Minimal Control */
@@ -842,7 +796,6 @@
     box-shadow: 0 6px 20px -14px rgba(234, 88, 12, 0.22);
     transition:
       border-color var(--transition-fast),
-      background var(--transition-fast),
       box-shadow var(--transition-fast),
       transform var(--transition-fast);
   }

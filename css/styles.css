@@ -153,14 +153,13 @@ button {
   box-shadow: none;
 }
 
-.site-header--transparent.is-menu-open {
+.site-header--transparent.is-menu-open,
+.site-header--transparent.is-scrolled {
   background-color: var(--color-bg-white);
   border-bottom-color: var(--color-border);
 }
 
 .site-header--transparent.is-scrolled {
-  background-color: var(--color-bg-white);
-  border-bottom-color: var(--color-border);
   box-shadow: var(--shadow-header);
 }
 
@@ -297,10 +296,6 @@ button {
   color: var(--color-accent-orange);
 }
 
-.site-header--transparent .nav-link {
-  transition: color 280ms var(--ease-out-expo);
-}
-
 .site-header--transparent:not(.is-scrolled):not(.is-menu-open) .brand-name {
   color: var(--color-text-on-orange);
 }
@@ -309,14 +304,21 @@ button {
   color: rgba(255, 255, 255, 0.84);
 }
 
-.site-header--transparent:not(.is-scrolled):not(.is-menu-open) .nav-link {
-  color: rgba(255, 255, 255, 0.94);
-}
+@media (min-width: 961px) {
+  .site-header--transparent .nav-link {
+    transition: color 280ms var(--ease-out-expo);
+  }
 
-.site-header--transparent:not(.is-scrolled):not(.is-menu-open) .nav-link:active,
-.site-header--transparent:not(.is-scrolled):not(.is-menu-open)
-  .nav-link[aria-current="page"] {
-  color: var(--color-text-on-orange);
+  .site-header--transparent:not(.is-scrolled):not(.is-menu-open) .nav-link {
+    color: rgba(255, 255, 255, 0.94);
+  }
+
+  .site-header--transparent:not(.is-scrolled):not(.is-menu-open)
+    .nav-link:active,
+  .site-header--transparent:not(.is-scrolled):not(.is-menu-open)
+    .nav-link[aria-current="page"] {
+    color: var(--color-text-on-orange);
+  }
 }
 
 .site-header--transparent:not(.is-scrolled):not(.is-menu-open) .nav-toggle {
@@ -534,11 +536,7 @@ button {
     gap: 0.25rem;
   }
 
-  .nav-link,
-  .site-header--transparent .primary-nav .nav-link,
-  .site-header--transparent:not(.is-scrolled):not(.is-menu-open)
-    .primary-nav
-    .nav-link {
+  .nav-link {
     width: 100%;
     margin: 0;
     padding: 0.75rem 0.9rem;
@@ -561,15 +559,7 @@ button {
   }
 
   .nav-link:active,
-  .nav-link[aria-current="page"],
-  .site-header--transparent .primary-nav .nav-link:active,
-  .site-header--transparent .primary-nav .nav-link[aria-current="page"],
-  .site-header--transparent:not(.is-scrolled):not(.is-menu-open)
-    .primary-nav
-    .nav-link:active,
-  .site-header--transparent:not(.is-scrolled):not(.is-menu-open)
-    .primary-nav
-    .nav-link[aria-current="page"] {
+  .nav-link[aria-current="page"] {
     color: var(--color-accent-orange);
   }
 
