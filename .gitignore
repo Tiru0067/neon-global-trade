@@ -1,0 +1,9 @@
+# Internal planning & requirements notes (not part of deployed site)
+docs/
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+*~
