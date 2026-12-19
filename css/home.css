@@ -1640,6 +1640,115 @@ main > section[id]:not(#hero) {
 }
 
 /* ==========================================================================
+   10. End-to-End Logistics Supply Chain Operations (Two-Phase Bands)
+   ========================================================================== */
+.chain-phase {
+  display: grid;
+  grid-template-columns: 220px minmax(0, 1fr);
+  gap: clamp(1.75rem, 3.5vw, 3rem);
+  padding: 2rem 0;
+  border-top: 1px solid #e2cbb5;
+}
+
+.chain-phase:last-child {
+  padding-bottom: 0;
+}
+
+.chain-phase-meta {
+  padding-top: 0.15rem;
+}
+
+.chain-phase-kicker {
+  display: block;
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--color-bg-orange-hover);
+}
+
+.chain-phase-title {
+  margin: 0.3rem 0 0.25rem;
+  font-size: 1.0625rem;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  line-height: 1.3;
+  color: var(--color-text-primary);
+}
+
+.chain-phase-range {
+  font-size: 0.78125rem;
+  font-weight: 500;
+  color: var(--color-text-muted);
+}
+
+.chain-grid {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1.5rem 1.75rem;
+}
+
+.chain-top {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  margin-bottom: 0.9rem;
+}
+
+.chain-num {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background-color: var(--color-accent-orange);
+  color: var(--color-text-on-orange);
+  font-size: 0.75rem;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.chain-line {
+  position: relative;
+  flex: 1;
+  height: 1.5px;
+  background-color: #d4b494;
+}
+
+.chain-line::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  top: 50%;
+  width: 7px;
+  height: 7px;
+  border-top: 1.5px solid var(--color-bg-orange-hover);
+  border-right: 1.5px solid var(--color-bg-orange-hover);
+  transform: translateY(-50%) rotate(45deg);
+}
+
+.chain-title {
+  margin: 0 0 0.4rem;
+  font-size: 0.96875rem;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  line-height: 1.3;
+  color: var(--color-text-primary);
+}
+
+.chain-desc {
+  margin: 0;
+  font-size: 0.875rem;
+  line-height: 1.54;
+  color: var(--color-text-secondary);
+}
+
+/* ==========================================================================
    Responsive Breakpoints
    ========================================================================== */
 @media (max-width: 1220px) {
@@ -1823,6 +1932,20 @@ main > section[id]:not(#hero) {
 
   .procurement-cta-btn {
     width: auto;
+  }
+
+  .chain-phase {
+    grid-template-columns: 1fr;
+    gap: 1.4rem;
+  }
+
+  .chain-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.75rem 2rem;
+  }
+
+  .chain-stage:nth-child(2n) .chain-line {
+    display: none;
   }
 }
 
@@ -2146,6 +2269,55 @@ main > section[id]:not(#hero) {
 }
 
 @media (max-width: 540px) {
+  .chain-grid {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+
+  .chain-stage {
+    position: relative;
+    display: grid;
+    grid-template-columns: 28px minmax(0, 1fr);
+    column-gap: 0.9rem;
+    padding-bottom: 1.5rem;
+  }
+
+  .chain-stage:last-child {
+    padding-bottom: 0;
+  }
+
+  .chain-top {
+    flex-direction: column;
+    margin-bottom: 0;
+    gap: 0;
+  }
+
+  .chain-line {
+    display: block;
+    width: 1.5px;
+    flex: 1;
+    margin: 0.4rem 0 -1.1rem;
+  }
+
+  .chain-stage:nth-child(2n) .chain-line {
+    display: block;
+  }
+
+  .chain-stage:last-child .chain-line {
+    display: none;
+  }
+
+  .chain-line::after {
+    top: auto;
+    right: auto;
+    bottom: 0;
+    left: 50%;
+    border-top: none;
+    border-right: 1.5px solid var(--color-bg-orange-hover);
+    border-bottom: 1.5px solid var(--color-bg-orange-hover);
+    transform: translateX(-50%) rotate(45deg);
+  }
+
   .product-card {
     height: auto;
     min-height: 235px;
