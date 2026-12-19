@@ -14,16 +14,34 @@
     return;
   }
 
-  // Update header scrolled state after scrolling past 40px
+  // Update header scrolled state and reading progress indicator
+  let scrollTicking = false;
   function updateHeaderScrollState() {
-    if (window.scrollY > 40) {
+    scrollTicking = false;
+    const scrollY = window.scrollY;
+    if (scrollY > 40) {
       header.classList.add("is-scrolled");
     } else {
       header.classList.remove("is-scrolled");
     }
+
+    const maxScroll =
+      document.documentElement.scrollHeight - window.innerHeight;
+    const progress =
+      maxScroll > 0 ? Math.min(1, Math.max(0, scrollY / maxScroll)) : 0;
+    header.style.setProperty("--scroll-progress", progress.toFixed(4));
   }
 
-  window.addEventListener("scroll", updateHeaderScrollState, { passive: true });
+  window.addEventListener(
+    "scroll",
+    function () {
+      if (!scrollTicking) {
+        scrollTicking = true;
+        window.requestAnimationFrame(updateHeaderScrollState);
+      }
+    },
+    { passive: true }
+  );
   updateHeaderScrollState();
 
   // Smooth-scroll to top instead of reloading when clicking a link to the current page
@@ -154,6 +172,7 @@
   const enquiryHeading = document.getElementById("hero-enquiry-heading");
   let setHeroTransportMode = null;
   let setHeroServiceContext = null;
+  let setHeroProductCategory = null;
   let selectedHeroService = "";
 
   if (modeOptions.length && transportInput) {
@@ -416,12 +435,7 @@
         }
       }
 
-      function chooseOption(idx) {
-        const li = optionEls[idx];
-        if (!li) {
-          return;
-        }
-        const val = li.getAttribute("data-value");
+      function setValue(val, shouldFocus) {
         selectEl.value = val;
         optionEls.forEach(function (item) {
           item.setAttribute(
@@ -431,7 +445,17 @@
         });
         syncTriggerDisplay();
         selectEl.dispatchEvent(new Event("change", { bubbles: true }));
-        closeMenu(true);
+        if (shouldFocus) {
+          closeMenu(true);
+        }
+      }
+
+      function chooseOption(idx) {
+        const li = optionEls[idx];
+        if (!li) {
+          return;
+        }
+        setValue(li.getAttribute("data-value"), true);
       }
 
       trigger.addEventListener("click", function () {
@@ -482,12 +506,20 @@
       });
 
       selectEl._customTrigger = trigger;
+      selectEl._setCustomValue = setValue;
       syncTriggerDisplay();
       customSelectControllers.push({ menu: menu, close: closeMenu });
     }
 
     initCustomSelect(tradeTypeSelect);
     initCustomSelect(categorySelect);
+
+    setHeroProductCategory = function (categoryName) {
+      selectedHeroService = "";
+      if (categorySelect && categorySelect._setCustomValue && categoryName) {
+        categorySelect._setCustomValue(categoryName, false);
+      }
+    };
 
     document.addEventListener("click", function (event) {
       if (!event.target.closest(".custom-select")) {
@@ -629,20 +661,23 @@
     });
   }
 
-  // Service CTA links that scroll to the Hero enquiry form with appropriate context
-  const serviceCtaLinks = document.querySelectorAll(
-    "[data-select-hero-mode], [data-hero-service]"
+  // Section CTA links that scroll to the Hero enquiry form with pre-filled context
+  const heroJumpLinks = document.querySelectorAll(
+    "[data-select-hero-mode], [data-hero-service], [data-select-hero-category]"
   );
-  if (serviceCtaLinks.length && enquiryHeading) {
-    serviceCtaLinks.forEach(function (trigger) {
+  if (heroJumpLinks.length && enquiryHeading) {
+    heroJumpLinks.forEach(function (trigger) {
       trigger.addEventListener("click", function (event) {
         const mode = trigger.getAttribute("data-select-hero-mode");
         const service = trigger.getAttribute("data-hero-service");
+        const category = trigger.getAttribute("data-select-hero-category");
 
         if (mode && setHeroTransportMode) {
           setHeroTransportMode(mode, false);
         } else if (service && setHeroServiceContext) {
           setHeroServiceContext(service);
+        } else if (category && setHeroProductCategory) {
+          setHeroProductCategory(category);
         }
 
         event.preventDefault();
@@ -671,7 +706,7 @@
             }
           });
         },
-        { threshold: 0.14, rootMargin: "0px 0px -40px 0px" }
+        { threshold: 0.08, rootMargin: "0px 0px -20px 0px" }
       );
 
       revealItems.forEach(function (item) {

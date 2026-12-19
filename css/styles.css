@@ -136,10 +136,29 @@ button {
     border-color 280ms var(--ease-out-expo);
 }
 
+.site-header::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 2px;
+  background-color: var(--color-accent-orange);
+  transform: scaleX(var(--scroll-progress, 0));
+  transform-origin: left center;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 240ms var(--ease-out-expo);
+}
+
 .site-header.is-scrolled {
   background-color: var(--color-bg-white);
   border-bottom-color: var(--color-border);
   box-shadow: var(--shadow-header);
+}
+
+.site-header.is-scrolled::after {
+  opacity: 1;
 }
 
 /* Transparent overlay header on pages with a full-bleed hero video */
