@@ -722,4 +722,98 @@
       });
     }
   }
+
+  // Feedback dialog (Section 15: Share Your Feedback)
+  const feedbackDialog = document.getElementById("feedback-dialog");
+  const openFeedbackBtns = document.querySelectorAll("[data-open-feedback]");
+  const closeFeedbackBtns = document.querySelectorAll("[data-close-feedback]");
+  const feedbackForm = document.getElementById("feedback-form");
+  const feedbackStatus = document.getElementById("feedback-status");
+
+  if (feedbackDialog && openFeedbackBtns.length) {
+    let lastTrigger = null;
+
+    openFeedbackBtns.forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        lastTrigger = btn;
+        if (feedbackStatus) {
+          feedbackStatus.hidden = true;
+          feedbackStatus.textContent = "";
+        }
+        if (typeof feedbackDialog.showModal === "function") {
+          feedbackDialog.showModal();
+        } else {
+          feedbackDialog.setAttribute("open", "");
+        }
+        const firstInput = feedbackDialog.querySelector("input");
+        if (firstInput) firstInput.focus();
+      });
+    });
+
+    closeFeedbackBtns.forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        if (typeof feedbackDialog.close === "function") {
+          feedbackDialog.close();
+        } else {
+          feedbackDialog.removeAttribute("open");
+        }
+      });
+    });
+
+    feedbackDialog.addEventListener("click", function (event) {
+      if (event.target === feedbackDialog && typeof feedbackDialog.close === "function") {
+        feedbackDialog.close();
+      }
+    });
+
+    feedbackDialog.addEventListener("close", function () {
+      if (lastTrigger) lastTrigger.focus();
+    });
+  }
+
+  if (feedbackForm && feedbackStatus) {
+    feedbackForm.addEventListener("submit", function (event) {
+      event.preventDefault();
+      const nameInput = document.getElementById("feedback-name");
+      const emailInput = document.getElementById("feedback-email");
+      const roleSelect = document.getElementById("feedback-role");
+      const msgInput = document.getElementById("feedback-message");
+
+      const name = nameInput ? nameInput.value.trim() : "";
+      const email = emailInput ? emailInput.value.trim() : "";
+      const role = roleSelect ? roleSelect.value : "";
+      const msg = msgInput ? msgInput.value.trim() : "";
+      const emailValid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+
+      let errorMsg = "";
+      let invalidEl = null;
+
+      if (!name) {
+        errorMsg = "Please enter your name.";
+        invalidEl = nameInput;
+      } else if (!emailValid) {
+        errorMsg = "Please enter a valid business email address.";
+        invalidEl = emailInput;
+      } else if (!role) {
+        errorMsg = "Please select your relationship with Neon.";
+        invalidEl = roleSelect;
+      } else if (!msg) {
+        errorMsg = "Please enter your feedback message.";
+        invalidEl = msgInput;
+      }
+
+      if (errorMsg) {
+        feedbackStatus.className = "hero-form-status hero-form-status--error";
+        feedbackStatus.textContent = errorMsg;
+        feedbackStatus.hidden = false;
+        if (invalidEl) invalidEl.focus();
+        return;
+      }
+
+      feedbackStatus.className = "hero-form-status";
+      feedbackStatus.textContent =
+        "Your feedback details passed validation. Live submission is not connected in this preview build.";
+      feedbackStatus.hidden = false;
+    });
+  }
 })();

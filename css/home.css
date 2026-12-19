@@ -2099,6 +2099,237 @@ main > section[id]:not(#hero) {
 }
 
 /* ==========================================================================
+   15. Trusted by Businesses Worldwide (Verified Review Standards)
+   ========================================================================== */
+.section-header--split-eyebrow {
+  max-width: none;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 490px);
+  align-items: start;
+  column-gap: 2.5rem;
+  row-gap: 0.85rem;
+}
+
+.section-header--split-eyebrow .section-eyebrow {
+  grid-column: 1 / -1;
+  margin-bottom: 0;
+}
+
+.section-header--split-eyebrow .section-title {
+  margin-bottom: 0;
+}
+
+.section-header--split-eyebrow .section-subtitle {
+  max-width: 490px;
+}
+
+.trust-grid {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.trust-item {
+  display: flex;
+  flex-direction: column;
+  padding: 1.75rem 2.25rem 1.75rem 0;
+}
+
+.trust-item:nth-child(-n + 2) {
+  padding-top: 0;
+}
+
+.trust-item:nth-child(2n) {
+  padding-right: 0;
+  padding-left: 2.25rem;
+  border-left: 1px solid var(--color-border);
+}
+
+.trust-item:nth-child(n + 3) {
+  padding-bottom: 0;
+  border-top: 1px solid var(--color-border);
+}
+
+.trust-title {
+  margin: 0 0 0.45rem;
+  font-size: 1.125rem;
+  font-weight: 700;
+  letter-spacing: -0.018em;
+  line-height: 1.3;
+  color: var(--color-text-primary);
+}
+
+.trust-desc {
+  margin: 0;
+  font-size: 0.9375rem;
+  line-height: 1.58;
+  color: var(--color-text-secondary);
+  max-width: 58ch;
+}
+
+.trust-note {
+  margin: 1.75rem 0 0;
+  font-size: 0.84375rem;
+  line-height: 1.5;
+  color: var(--color-text-muted);
+}
+
+.trust-invite {
+  margin-top: 1.25rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--color-border-strong);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem 2rem;
+}
+
+.trust-invite-text {
+  margin: 0;
+  font-size: 0.90625rem;
+  line-height: 1.55;
+  color: var(--color-text-secondary);
+}
+
+.trust-invite .service-link {
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+
+.trust-feedback-trigger {
+  background: none;
+  border: none;
+  padding: 0;
+  font-family: inherit;
+  cursor: pointer;
+}
+
+.feedback-dialog {
+  width: min(560px, calc(100% - 2rem));
+  padding: 1.75rem;
+  border: 1px solid var(--color-border-strong);
+  border-top: none;
+  box-shadow:
+    inset 0 3px 0 0 var(--color-accent-orange),
+    0 24px 48px -18px rgba(15, 23, 42, 0.25);
+  border-radius: 0 0 var(--radius-md) var(--radius-md);
+  background-color: var(--color-bg-white);
+  color: var(--color-text-primary);
+}
+
+.feedback-dialog::backdrop {
+  background-color: rgba(15, 23, 42, 0.48);
+}
+
+.feedback-dialog-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 1rem;
+  margin-bottom: 1.25rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.feedback-dialog-title {
+  margin: 0 0 0.3rem;
+  font-size: 1.25rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--color-text-primary);
+}
+
+.feedback-dialog-desc {
+  margin: 0;
+  font-size: 0.875rem;
+  line-height: 1.5;
+  color: var(--color-text-secondary);
+}
+
+.feedback-close-btn {
+  width: 34px;
+  height: 34px;
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--color-text-secondary);
+  cursor: pointer;
+  transition:
+    color var(--transition-fast),
+    border-color var(--transition-fast);
+}
+
+.feedback-close-btn:hover,
+.feedback-close-btn:focus-visible {
+  color: var(--color-text-primary);
+  border-color: var(--color-border-strong);
+}
+
+.feedback-close-btn svg {
+  width: 18px;
+  height: 18px;
+}
+
+.feedback-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.feedback-form textarea {
+  width: 100%;
+  padding: 0.65rem 0.8rem;
+  font-family: inherit;
+  font-size: 0.90625rem;
+  line-height: 1.5;
+  color: var(--color-text-primary);
+  background-color: var(--color-bg-white);
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-sm);
+  resize: vertical;
+  transition:
+    border-color var(--transition-fast),
+    box-shadow var(--transition-fast);
+}
+
+.feedback-form textarea:focus-visible {
+  outline: none;
+  border-color: var(--color-accent-orange);
+  box-shadow: 0 0 0 3px rgba(234, 88, 12, 0.14);
+}
+
+.feedback-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  margin-top: 0.35rem;
+}
+
+.feedback-cancel-btn {
+  padding: 0.7rem 1rem;
+  font-family: inherit;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--color-text-secondary);
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  transition: color var(--transition-fast);
+}
+
+.feedback-cancel-btn:hover,
+.feedback-cancel-btn:focus-visible {
+  color: var(--color-text-primary);
+}
+
+/* ==========================================================================
    Responsive Breakpoints
    ========================================================================== */
 @media (max-width: 1220px) {
@@ -2336,6 +2567,15 @@ main > section[id]:not(#hero) {
 
   .hero-video-toggle {
     margin: 0 0.75rem 0.65rem 0;
+  }
+
+  .section-header--split-eyebrow {
+    grid-template-columns: 1fr;
+    gap: 0.75rem;
+  }
+
+  .section-header--split-eyebrow .section-subtitle {
+    max-width: 680px;
   }
 
   .hero-highlights {
@@ -2593,6 +2833,36 @@ main > section[id]:not(#hero) {
 
   .hero-highlight-item {
     padding: 1.1rem 0.75rem;
+  }
+
+  .trust-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .trust-item,
+  .trust-item:nth-child(-n + 2),
+  .trust-item:nth-child(2n),
+  .trust-item:nth-child(n + 3) {
+    padding: 1.35rem 0;
+    border-left: none;
+    border-top: none;
+  }
+
+  .trust-item:first-child {
+    padding-top: 0;
+  }
+
+  .trust-item + .trust-item {
+    border-top: 1px solid var(--color-border);
+  }
+
+  .trust-item:last-child {
+    padding-bottom: 0;
+  }
+
+  .trust-invite {
+    flex-direction: column;
+    align-items: flex-start;
   }
 
   .service-row {

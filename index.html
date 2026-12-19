@@ -1799,14 +1799,12 @@
         aria-labelledby="qa-heading"
       >
         <div class="section-container">
-          <header class="section-header section-header--split" data-reveal>
-            <div>
-              <p class="section-eyebrow">
-                <span class="section-eyebrow-dot" aria-hidden="true"></span>
-                <span>Quality Control &amp; Standards</span>
-              </p>
-              <h2 id="qa-heading" class="section-title">Quality Assurance</h2>
-            </div>
+          <header class="section-header section-header--split-eyebrow" data-reveal>
+            <p class="section-eyebrow">
+              <span class="section-eyebrow-dot" aria-hidden="true"></span>
+              <span>Quality Control &amp; Standards</span>
+            </p>
+            <h2 id="qa-heading" class="section-title">Quality Assurance</h2>
             <p class="section-subtitle">
               From supplier verification to pre-shipment inspections, we help
               ensure products meet agreed specifications and packaging
@@ -2636,8 +2634,212 @@
       <!-- 15. Trusted by Businesses Worldwide (Section 15) -->
       <section
         id="trusted-worldwide"
-        aria-label="Trusted by Businesses Worldwide"
-      ></section>
+        class="section-block trust-section"
+        aria-labelledby="trusted-heading"
+      >
+        <div class="section-container">
+          <header class="section-header section-header--split-eyebrow" data-reveal>
+            <p class="section-eyebrow">
+              <span class="section-eyebrow-dot" aria-hidden="true"></span>
+              <span>Client Feedback &amp; Reviews</span>
+            </p>
+            <h2 id="trusted-heading" class="section-title">
+              Trusted by Businesses Worldwide
+            </h2>
+            <p class="section-subtitle">
+              We value feedback from clients and business partners as an
+              opportunity to strengthen our services and build lasting trade
+              relationships.
+            </p>
+          </header>
+
+          <ul class="trust-grid" data-reveal data-reveal-delay="1">
+            <li class="trust-item">
+              <h3 class="trust-title">Client Testimonials</h3>
+              <p class="trust-desc">
+                A space for buyers and importers to share their perspectives on
+                sourcing, communication and business coordination.
+              </p>
+            </li>
+
+            <li class="trust-item">
+              <h3 class="trust-title">Business Partner Feedback</h3>
+              <p class="trust-desc">
+                Insights from manufacturers, suppliers and logistics partners on
+                collaboration and trade processes.
+              </p>
+            </li>
+
+            <li class="trust-item">
+              <h3 class="trust-title">Customer Experiences</h3>
+              <p class="trust-desc">
+                Feedback on the customer journey, from initial enquiries and
+                documentation to shipment coordination.
+              </p>
+            </li>
+
+            <li class="trust-item">
+              <h3 class="trust-title">Verified Reviews</h3>
+              <p class="trust-desc">
+                Reviews are subject to verification and approval before
+                publication to maintain authenticity and transparency.
+              </p>
+            </li>
+          </ul>
+
+          <p class="trust-note" data-reveal>
+            Verified feedback will be published as it becomes available.
+          </p>
+
+          <div class="trust-invite" data-reveal>
+            <p class="trust-invite-text">
+              Have you worked with Neon? We welcome your feedback.
+            </p>
+            <button
+              type="button"
+              class="service-link trust-feedback-trigger"
+              data-open-feedback
+              aria-haspopup="dialog"
+              aria-controls="feedback-dialog"
+            >
+              <span>Share Your Feedback</span>
+              <svg viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                <path
+                  d="M3.5 8H12.5M12.5 8L8.5 4M12.5 8L8.5 12"
+                  stroke="currentColor"
+                  stroke-width="1.75"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <dialog
+          id="feedback-dialog"
+          class="feedback-dialog"
+          aria-labelledby="feedback-dialog-title"
+          aria-describedby="feedback-dialog-desc"
+        >
+          <div class="feedback-dialog-head">
+            <div>
+              <h3 id="feedback-dialog-title" class="feedback-dialog-title">
+                Share Your Feedback
+              </h3>
+              <p id="feedback-dialog-desc" class="feedback-dialog-desc">
+                Share your experience working with Neon. Verified feedback is
+                reviewed before publication.
+              </p>
+            </div>
+            <button
+              type="button"
+              class="feedback-close-btn"
+              data-close-feedback
+              aria-label="Close feedback form"
+            >
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path
+                  d="M18 6 6 18M6 6l12 12"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                />
+              </svg>
+            </button>
+          </div>
+
+          <form id="feedback-form" class="feedback-form" novalidate>
+            <div class="form-row">
+              <div class="form-field">
+                <label for="feedback-name">Full Name</label>
+                <input
+                  id="feedback-name"
+                  name="name"
+                  type="text"
+                  placeholder="Your name"
+                  required
+                />
+              </div>
+              <div class="form-field">
+                <label for="feedback-email">Business Email</label>
+                <input
+                  id="feedback-email"
+                  name="email"
+                  type="email"
+                  placeholder="name@company.com"
+                  required
+                />
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-field">
+                <label for="feedback-company">Company (Optional)</label>
+                <input
+                  id="feedback-company"
+                  name="company"
+                  type="text"
+                  placeholder="Company name"
+                />
+              </div>
+              <div class="form-field">
+                <label for="feedback-role">Relationship</label>
+                <select id="feedback-role" name="relationship" required>
+                  <option value="" selected disabled>Select option</option>
+                  <option value="Client / Importer">Client / Importer</option>
+                  <option value="Manufacturer / Supplier">
+                    Manufacturer / Supplier
+                  </option>
+                  <option value="Logistics Partner">Logistics Partner</option>
+                  <option value="Other">Other</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-field">
+              <label for="feedback-message">Your Feedback</label>
+              <textarea
+                id="feedback-message"
+                name="message"
+                rows="4"
+                placeholder="Share your experience with sourcing, communication or shipment coordination."
+                required
+              ></textarea>
+            </div>
+
+            <p
+              id="feedback-status"
+              class="hero-form-status"
+              role="status"
+              aria-live="polite"
+              hidden
+            ></p>
+
+            <div class="feedback-actions">
+              <button type="submit" class="hero-btn hero-btn--primary">
+                <span>Submit Feedback</span>
+                <svg viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                  <path
+                    d="M3.5 8H12.5M12.5 8L8.5 4M12.5 8L8.5 12"
+                    stroke="currentColor"
+                    stroke-width="1.75"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                </svg>
+              </button>
+              <button
+                type="button"
+                class="feedback-cancel-btn"
+                data-close-feedback
+              >
+                Cancel
+              </button>
+            </div>
+          </form>
+        </dialog>
+      </section>
 
       <!-- 16. Global Business Enquiry & Call to Action (Section 16) -->
       <section
