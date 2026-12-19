@@ -2056,6 +2056,49 @@ main > section[id]:not(#hero) {
 }
 
 /* ==========================================================================
+   14. Why Businesses Choose Neon (Typographic Editorial Pillars)
+   ========================================================================== */
+.principles-grid {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 2.75rem clamp(2rem, 4vw, 4rem);
+}
+
+.principle-item {
+  position: relative;
+  padding-top: 1.25rem;
+}
+
+.principle-item::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 28px;
+  height: 2px;
+  background-color: var(--color-accent-orange);
+}
+
+.principle-title {
+  margin: 0 0 0.55rem;
+  font-size: 1.15625rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.3;
+  color: var(--color-text-primary);
+}
+
+.principle-desc {
+  margin: 0;
+  font-size: 0.9375rem;
+  line-height: 1.6;
+  color: var(--color-text-secondary);
+}
+
+/* ==========================================================================
    Responsive Breakpoints
    ========================================================================== */
 @media (max-width: 1220px) {
@@ -2483,6 +2526,11 @@ main > section[id]:not(#hero) {
   .warehouse-item:last-child .warehouse-item-desc {
     max-width: 58ch;
   }
+
+  .principles-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 2.25rem 2.5rem;
+  }
 }
 
 @media (max-width: 860px) {
@@ -2685,6 +2733,11 @@ main > section[id]:not(#hero) {
 }
 
 @media (max-width: 540px) {
+  .principles-grid {
+    grid-template-columns: 1fr;
+    gap: 1.85rem;
+  }
+
   .warehouse-banner {
     height: 220px;
   }
