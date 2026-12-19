@@ -810,9 +810,13 @@
         return;
       }
 
+      const consentInput = document.getElementById("feedback-consent");
+      const hasConsent = Boolean(consentInput && consentInput.checked);
+
       feedbackStatus.className = "hero-form-status";
-      feedbackStatus.textContent =
-        "Your feedback details passed validation. Live submission is not connected in this preview build.";
+      feedbackStatus.textContent = hasConsent
+        ? "Your feedback details passed validation (publication consent noted). Live submission is not connected in this preview build."
+        : "Your private feedback details passed validation (no publication consent granted). Live submission is not connected in this preview build.";
       feedbackStatus.hidden = false;
     });
   }

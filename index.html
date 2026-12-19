@@ -1799,7 +1799,10 @@
         aria-labelledby="qa-heading"
       >
         <div class="section-container">
-          <header class="section-header section-header--split-eyebrow" data-reveal>
+          <header
+            class="section-header section-header--split-eyebrow"
+            data-reveal
+          >
             <p class="section-eyebrow">
               <span class="section-eyebrow-dot" aria-hidden="true"></span>
               <span>Quality Control &amp; Standards</span>
@@ -2638,7 +2641,10 @@
         aria-labelledby="trusted-heading"
       >
         <div class="section-container">
-          <header class="section-header section-header--split-eyebrow" data-reveal>
+          <header
+            class="section-header section-header--split-eyebrow"
+            data-reveal
+          >
             <p class="section-eyebrow">
               <span class="section-eyebrow-dot" aria-hidden="true"></span>
               <span>Client Feedback &amp; Reviews</span>
@@ -2728,8 +2734,8 @@
                 Share Your Feedback
               </h3>
               <p id="feedback-dialog-desc" class="feedback-dialog-desc">
-                Share your experience working with Neon. Verified feedback is
-                reviewed before publication.
+                Share your experience working with Neon. Feedback is reviewed
+                and verified before publication.
               </p>
             </div>
             <button
@@ -2808,6 +2814,17 @@
               ></textarea>
             </div>
 
+            <label class="feedback-consent" for="feedback-consent">
+              <input
+                id="feedback-consent"
+                name="publication_consent"
+                type="checkbox"
+              />
+              <span>
+                I consent to the publication of my feedback after verification.
+              </span>
+            </label>
+
             <p
               id="feedback-status"
               class="hero-form-status"
@@ -2844,8 +2861,103 @@
       <!-- 16. Global Business Enquiry & Call to Action (Section 16) -->
       <section
         id="enquiry"
-        aria-label="Global Business Enquiry and Call to Action"
-      ></section>
+        class="section-block cta-band"
+        aria-labelledby="enquiry-heading"
+      >
+        <div class="section-container">
+          <div class="cta-band-layout" data-reveal>
+            <div class="cta-band-main">
+              <p class="section-eyebrow cta-band-eyebrow">
+                <span
+                  class="section-eyebrow-dot cta-band-dot"
+                  aria-hidden="true"
+                ></span>
+                <span>Global Business Enquiry</span>
+              </p>
+              <h2 id="enquiry-heading" class="cta-band-title">
+                Ready to Start Your Global Trade Journey?
+              </h2>
+              <p class="cta-band-desc">
+                Connect with Neon to discuss your sourcing requirements, import
+                and export operations, freight coordination or long-term
+                business partnerships.
+              </p>
+
+              <div class="cta-band-actions">
+                <a
+                  class="hero-btn cta-btn--white"
+                  href="#hero-enquiry-heading"
+                  data-select-hero-trade-type="Procurement &amp; Sourcing"
+                >
+                  <span>Request a Business Quote</span>
+                  <svg viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                    <path
+                      d="M3.5 8H12.5M12.5 8L8.5 4M12.5 8L8.5 12"
+                      stroke="currentColor"
+                      stroke-width="1.75"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    />
+                  </svg>
+                </a>
+                <a
+                  class="hero-btn cta-btn--outline"
+                  href="#hero-enquiry-heading"
+                  data-select-hero-trade-type="Export"
+                >
+                  <span>Become a Business Partner</span>
+                </a>
+              </div>
+            </div>
+
+            <div class="cta-band-links">
+              <a
+                class="cta-band-row"
+                href="#hero-enquiry-heading"
+                data-select-hero-trade-type="Import"
+              >
+                <div>
+                  <span class="cta-band-row-title">
+                    Submit Import / Export Enquiry
+                  </span>
+                  <span class="cta-band-row-desc">
+                    Share your product requirements, trade routes and shipment
+                    details.
+                  </span>
+                </div>
+                <svg viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                  <path
+                    d="M3.5 8H12.5M12.5 8L8.5 4M12.5 8L8.5 12"
+                    stroke="currentColor"
+                    stroke-width="1.75"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                </svg>
+              </a>
+
+              <a class="cta-band-row" href="pages/contact.html">
+                <div>
+                  <span class="cta-band-row-title">Contact Neon</span>
+                  <span class="cta-band-row-desc">
+                    Connect with our team for general business enquiries and
+                    assistance.
+                  </span>
+                </div>
+                <svg viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                  <path
+                    d="M3.5 8H12.5M12.5 8L8.5 4M12.5 8L8.5 12"
+                    stroke="currentColor"
+                    stroke-width="1.75"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                </svg>
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
     </main>
 
     <!-- 17. Corporate Footer (Section 17) -->
