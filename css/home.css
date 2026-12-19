@@ -590,8 +590,14 @@
   color: var(--color-text-primary);
 }
 
+.hero-form-status--notice strong {
+  display: block;
+  margin-bottom: 0.15rem;
+  font-weight: 700;
+}
+
 .hero-form-status-link {
-  color: var(--color-accent-orange);
+  color: var(--color-bg-orange-hover);
   font-weight: 700;
   text-decoration: underline;
   text-underline-offset: 2px;

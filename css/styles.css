@@ -60,6 +60,10 @@ html {
   -webkit-text-size-adjust: 100%;
 }
 
+html:has(dialog[open]) {
+  overflow: hidden;
+}
+
 @view-transition {
   navigation: auto;
 }

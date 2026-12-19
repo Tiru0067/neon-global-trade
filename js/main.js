@@ -623,40 +623,15 @@
         return;
       }
 
-      const mode = transportInput ? transportInput.value : "Sea Freight";
-      const subjectLabel = selectedHeroService
-        ? selectedHeroService
-        : tradeType + " (" + mode + ")";
-      const serviceHeader = selectedHeroService
-        ? "Service Enquiry: " + selectedHeroService
-        : "Freight Mode: " + mode;
-      const subject = encodeURIComponent(
-        "Neon Trade Enquiry: " + subjectLabel
-      );
-      const body = encodeURIComponent(
-        serviceHeader +
-          "\nTrade Type: " +
-          tradeType +
-          "\nProduct Category: " +
-          category +
-          "\nOrigin: " +
-          origin +
-          "\nDestination: " +
-          destination +
-          "\nBusiness Email: " +
-          email
-      );
-
       heroStatus.className = "hero-form-status hero-form-status--notice";
-      heroStatus.textContent =
-        "All fields validated. Online form submission is not yet connected — ";
-      const mailLink = document.createElement("a");
-      mailLink.className = "hero-form-status-link";
-      mailLink.href = "mailto:?subject=" + subject + "&body=" + body;
-      mailLink.textContent = "open your email client";
-      heroStatus.appendChild(mailLink);
+      heroStatus.textContent = "";
+      const heroTitle = document.createElement("strong");
+      heroTitle.textContent = "Thank you for your enquiry.";
+      heroStatus.appendChild(heroTitle);
       heroStatus.appendChild(
-        document.createTextNode(" with these enquiry details.")
+        document.createTextNode(
+          "Your enquiry is ready for submission. Online submissions are currently unavailable in this demonstration."
+        )
       );
       heroStatus.hidden = false;
     });
@@ -810,13 +785,16 @@
         return;
       }
 
-      const consentInput = document.getElementById("feedback-consent");
-      const hasConsent = Boolean(consentInput && consentInput.checked);
-
-      feedbackStatus.className = "hero-form-status";
-      feedbackStatus.textContent = hasConsent
-        ? "Your feedback details passed validation (publication consent noted). Live submission is not connected in this preview build."
-        : "Your private feedback details passed validation (no publication consent granted). Live submission is not connected in this preview build.";
+      feedbackStatus.className = "hero-form-status hero-form-status--notice";
+      feedbackStatus.textContent = "";
+      const fbTitle = document.createElement("strong");
+      fbTitle.textContent = "Thank you for your feedback.";
+      feedbackStatus.appendChild(fbTitle);
+      feedbackStatus.appendChild(
+        document.createTextNode(
+          "Your feedback is ready for submission. Online submissions are currently unavailable in this demonstration."
+        )
+      );
       feedbackStatus.hidden = false;
     });
   }
