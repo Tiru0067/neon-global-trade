@@ -173,6 +173,7 @@
   let setHeroTransportMode = null;
   let setHeroServiceContext = null;
   let setHeroProductCategory = null;
+  let setHeroTradeType = null;
   let selectedHeroService = "";
 
   if (modeOptions.length && transportInput) {
@@ -521,6 +522,13 @@
       }
     };
 
+    setHeroTradeType = function (tradeType) {
+      selectedHeroService = "";
+      if (tradeTypeSelect && tradeTypeSelect._setCustomValue && tradeType) {
+        tradeTypeSelect._setCustomValue(tradeType, false);
+      }
+    };
+
     document.addEventListener("click", function (event) {
       if (!event.target.closest(".custom-select")) {
         closeAllCustomSelects(null);
@@ -663,7 +671,7 @@
 
   // Section CTA links that scroll to the Hero enquiry form with pre-filled context
   const heroJumpLinks = document.querySelectorAll(
-    "[data-select-hero-mode], [data-hero-service], [data-select-hero-category]"
+    "[data-select-hero-mode], [data-hero-service], [data-select-hero-category], [data-select-hero-trade-type]"
   );
   if (heroJumpLinks.length && enquiryHeading) {
     heroJumpLinks.forEach(function (trigger) {
@@ -671,6 +679,7 @@
         const mode = trigger.getAttribute("data-select-hero-mode");
         const service = trigger.getAttribute("data-hero-service");
         const category = trigger.getAttribute("data-select-hero-category");
+        const tradeType = trigger.getAttribute("data-select-hero-trade-type");
 
         if (mode && setHeroTransportMode) {
           setHeroTransportMode(mode, false);
@@ -678,6 +687,8 @@
           setHeroServiceContext(service);
         } else if (category && setHeroProductCategory) {
           setHeroProductCategory(category);
+        } else if (tradeType && setHeroTradeType) {
+          setHeroTradeType(tradeType);
         }
 
         event.preventDefault();
