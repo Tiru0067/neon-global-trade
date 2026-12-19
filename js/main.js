@@ -14,22 +14,15 @@
     return;
   }
 
-  // Update header scrolled state and reading progress indicator
+  // Update header scrolled state after scrolling past 40px
   let scrollTicking = false;
   function updateHeaderScrollState() {
     scrollTicking = false;
-    const scrollY = window.scrollY;
-    if (scrollY > 40) {
+    if (window.scrollY > 40) {
       header.classList.add("is-scrolled");
     } else {
       header.classList.remove("is-scrolled");
     }
-
-    const maxScroll =
-      document.documentElement.scrollHeight - window.innerHeight;
-    const progress =
-      maxScroll > 0 ? Math.min(1, Math.max(0, scrollY / maxScroll)) : 0;
-    header.style.setProperty("--scroll-progress", progress.toFixed(4));
   }
 
   window.addEventListener(
@@ -180,8 +173,8 @@
     const modeConfig = {
       sea: {
         label: "Sea Freight",
-        origin: "Origin seaport or country",
-        destination: "Destination seaport or country",
+        origin: "Origin port or city",
+        destination: "Destination port or city",
       },
       air: {
         label: "Air Freight",

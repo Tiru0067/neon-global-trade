@@ -387,7 +387,7 @@
                       id="hero-origin"
                       name="origin"
                       type="text"
-                      placeholder="Origin seaport or country"
+                      placeholder="Origin port or city"
                       required
                     />
                   </div>
@@ -398,7 +398,7 @@
                       id="hero-destination"
                       name="destination"
                       type="text"
-                      placeholder="Destination seaport or country"
+                      placeholder="Destination port or city"
                       required
                     />
                   </div>
@@ -492,13 +492,10 @@
             </p>
           </header>
 
-          <div class="services-grid">
+          <!-- Row 1: Core Freight Modes -->
+          <div class="services-transport-grid">
             <!-- Service 1: Sea Freight -->
-            <article
-              class="service-card service-card--transport"
-              data-reveal
-              data-reveal-delay="1"
-            >
+            <article class="service-item" data-reveal data-reveal-delay="1">
               <span class="service-icon" aria-hidden="true">
                 <svg
                   viewBox="0 0 24 24"
@@ -549,11 +546,7 @@
             </article>
 
             <!-- Service 2: Air Freight -->
-            <article
-              class="service-card service-card--transport"
-              data-reveal
-              data-reveal-delay="2"
-            >
+            <article class="service-item" data-reveal data-reveal-delay="2">
               <span class="service-icon" aria-hidden="true">
                 <svg
                   viewBox="0 0 24 24"
@@ -597,11 +590,7 @@
             </article>
 
             <!-- Service 3: Land Transportation -->
-            <article
-              class="service-card service-card--transport"
-              data-reveal
-              data-reveal-delay="3"
-            >
+            <article class="service-item" data-reveal data-reveal-delay="3">
               <span class="service-icon" aria-hidden="true">
                 <svg
                   viewBox="0 0 24 24"
@@ -649,42 +638,45 @@
                 </svg>
               </a>
             </article>
+          </div>
 
+          <!-- Row 2: Supporting Logistics & Customs Rows -->
+          <div class="services-support-list">
             <!-- Service 4: Warehousing & Distribution -->
-            <article
-              class="service-card service-card--wide"
-              data-reveal
-              data-reveal-delay="4"
-            >
-              <span class="service-icon" aria-hidden="true">
-                <svg
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="1.8"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                >
-                  <path
-                    d="M22 8.35V20a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V8.35A2 2 0 0 1 3.26 6.5l8-3.2a2 2 0 0 1 1.48 0l8 3.2A2 2 0 0 1 22 8.35Z"
-                  />
-                  <path d="M6 18h12" />
-                  <path d="M6 14h12" />
-                  <rect x="6" y="10" width="12" height="12" />
-                </svg>
-              </span>
-              <h3 class="service-title">Warehousing &amp; Distribution</h3>
-              <p class="service-desc">
-                Secure cargo storage, inventory handling and distribution
-                services that keep your supply chain moving.
-              </p>
-              <ul class="service-points">
+            <article class="service-row" data-reveal data-reveal-delay="1">
+              <div class="service-row-intro">
+                <span class="service-icon" aria-hidden="true">
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.8"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <path
+                      d="M22 8.35V20a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V8.35A2 2 0 0 1 3.26 6.5l8-3.2a2 2 0 0 1 1.48 0l8 3.2A2 2 0 0 1 22 8.35Z"
+                    />
+                    <path d="M6 18h12" />
+                    <path d="M6 14h12" />
+                    <rect x="6" y="10" width="12" height="12" />
+                  </svg>
+                </span>
+                <div>
+                  <h3 class="service-title">Warehousing &amp; Distribution</h3>
+                  <p class="service-desc">
+                    Secure cargo storage, inventory handling and distribution
+                    services that keep your supply chain moving.
+                  </p>
+                </div>
+              </div>
+              <ul class="service-points service-points--row">
                 <li>Cargo storage and inventory management</li>
                 <li>Shipment consolidation and handling</li>
                 <li>Regional distribution and dispatch</li>
               </ul>
               <a
-                class="service-link"
+                class="service-link service-link--row"
                 href="#hero-enquiry-heading"
                 data-hero-service="Warehousing &amp; Distribution"
               >
@@ -702,36 +694,36 @@
             </article>
 
             <!-- Service 5: Customs Clearance -->
-            <article
-              class="service-card service-card--wide service-card--wide-tablet"
-              data-reveal
-              data-reveal-delay="5"
-            >
-              <span class="service-icon" aria-hidden="true">
-                <svg
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="1.8"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                >
-                  <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z" />
-                  <path d="m9 12 2 2 4-4" />
-                </svg>
-              </span>
-              <h3 class="service-title">Customs Clearance</h3>
-              <p class="service-desc">
-                Import and export clearance support to simplify customs
-                procedures, manage documentation and reduce potential delays.
-              </p>
-              <ul class="service-points">
+            <article class="service-row" data-reveal data-reveal-delay="2">
+              <div class="service-row-intro">
+                <span class="service-icon" aria-hidden="true">
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.8"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z" />
+                    <path d="m9 12 2 2 4-4" />
+                  </svg>
+                </span>
+                <div>
+                  <h3 class="service-title">Customs Clearance</h3>
+                  <p class="service-desc">
+                    Import and export clearance support to simplify customs
+                    procedures, manage documentation and reduce potential delays.
+                  </p>
+                </div>
+              </div>
+              <ul class="service-points service-points--row">
                 <li>Import and export customs coordination</li>
                 <li>HS code classification and duty guidance</li>
                 <li>Trade documentation and compliance support</li>
               </ul>
               <a
-                class="service-link"
+                class="service-link service-link--row"
                 href="#hero-enquiry-heading"
                 data-hero-service="Customs Clearance"
               >
@@ -788,8 +780,8 @@
               <div class="product-body">
                 <h3 class="product-title">Agricultural Products</h3>
                 <p class="product-desc">
-                  Grains, pulses, oilseeds and other agricultural commodities
-                  sourced for international trade and wholesale distribution.
+                  Grains, pulses, oilseeds and agricultural commodities for
+                  international wholesale trade.
                 </p>
                 <a
                   class="product-link"
@@ -825,8 +817,8 @@
               <div class="product-body">
                 <h3 class="product-title">Industrial Machinery</h3>
                 <p class="product-desc">
-                  Manufacturing machinery, mechanical components and industrial
-                  equipment sourced to meet your technical requirements.
+                  Manufacturing machinery, mechanical components and equipment
+                  sourced to technical specifications.
                 </p>
                 <a
                   class="product-link"
@@ -862,8 +854,8 @@
               <div class="product-body">
                 <h3 class="product-title">Textiles &amp; Garments</h3>
                 <p class="product-desc">
-                  Fabrics, yarns and ready-made garments sourced from
-                  manufacturers for international wholesale markets.
+                  Fabrics, yarns and ready-made garments sourced for global
+                  wholesale markets.
                 </p>
                 <a
                   class="product-link"
@@ -902,8 +894,7 @@
                 </h3>
                 <p class="product-desc">
                   Electronic components, electrical equipment and power
-                  distribution products for commercial and industrial
-                  applications.
+                  distribution products for commercial use.
                 </p>
                 <a
                   class="product-link"
@@ -939,8 +930,8 @@
               <div class="product-body">
                 <h3 class="product-title">Raw Materials</h3>
                 <p class="product-desc">
-                  Metals, steel, polymers and other essential raw materials for
-                  manufacturing and industrial production.
+                  Metals, steel, polymers and essential raw materials for
+                  industrial manufacturing.
                 </p>
                 <a
                   class="product-link"
@@ -977,7 +968,7 @@
                 <h3 class="product-title">Consumer Goods</h3>
                 <p class="product-desc">
                   Packaged consumer products, household essentials and retail
-                  merchandise for international wholesale distribution.
+                  merchandise for wholesale distribution.
                 </p>
                 <a
                   class="product-link"
@@ -1001,30 +992,12 @@
 
           <!-- Category 7: Additional Business Product Categories -->
           <div class="products-extra-banner" data-reveal>
-            <div class="products-extra-content">
-              <span class="products-extra-icon" aria-hidden="true">
-                <svg
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="1.8"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                >
-                  <path
-                    d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"
-                  />
-                  <path d="m3.3 7 8.7 5 8.7-5" />
-                  <path d="M12 22V12" />
-                </svg>
-              </span>
-              <div>
-                <h3 class="products-extra-title">Looking for Other Products?</h3>
-                <p class="products-extra-desc">
-                  Tell us what products you need, and we&rsquo;ll explore
-                  suitable sourcing and trade solutions.
-                </p>
-              </div>
+            <div>
+              <h3 class="products-extra-title">Looking for Other Products?</h3>
+              <p class="products-extra-desc">
+                Tell us what products you need, and we&rsquo;ll explore suitable
+                sourcing and trade solutions.
+              </p>
             </div>
             <a
               class="hero-btn hero-btn--primary products-extra-btn"
@@ -1439,7 +1412,178 @@
         </div>
       </section>
 
-      <!-- 7. Quality Assurance (Section 9) -->
+      <!-- 7. Documentation & Compliance (Section 7) -->
+      <section
+        id="documentation"
+        class="section-block docs-section"
+        aria-labelledby="docs-heading"
+      >
+        <div class="section-container">
+          <header class="section-header section-header--split" data-reveal>
+            <h2 id="docs-heading" class="section-title">
+              Documentation &amp; Compliance
+            </h2>
+            <p class="section-subtitle">
+              Accurate shipping records, origin declarations and structured
+              trade paperwork coordinated to keep cross-border cargo moving
+              without unnecessary delays.
+            </p>
+          </header>
+
+          <!-- Full-Width Corporate Document Register -->
+          <div class="docs-register" data-reveal>
+            <article class="docs-register-row">
+              <div class="docs-register-meta">
+                <span class="docs-icon" aria-hidden="true">
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.8"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <path
+                      d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1Z"
+                    />
+                    <path d="M8 7h8" />
+                    <path d="M8 11h8" />
+                    <path d="M8 15h5" />
+                  </svg>
+                </span>
+                <div class="docs-register-heading">
+                  <h3 class="docs-register-title">Commercial Invoice</h3>
+                  <span class="docs-register-role">Customs Valuation</span>
+                </div>
+              </div>
+              <p class="docs-register-desc">
+                Itemized transaction record listing buyer, seller, product
+                descriptions, quantities, unit values and agreed trade terms.
+              </p>
+            </article>
+
+            <article class="docs-register-row">
+              <div class="docs-register-meta">
+                <span class="docs-icon" aria-hidden="true">
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.8"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <path
+                      d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"
+                    />
+                    <rect x="8" y="2" width="8" height="4" rx="1" ry="1" />
+                    <path d="M9 12h6" />
+                    <path d="M9 16h6" />
+                  </svg>
+                </span>
+                <div class="docs-register-heading">
+                  <h3 class="docs-register-title">Packing List</h3>
+                  <span class="docs-register-role">Cargo Breakdown</span>
+                </div>
+              </div>
+              <p class="docs-register-desc">
+                Detailed cargo manifest specifying package counts, net and gross
+                weights, carton dimensions and shipping marks.
+              </p>
+            </article>
+
+            <article class="docs-register-row">
+              <div class="docs-register-meta">
+                <span class="docs-icon" aria-hidden="true">
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.8"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <circle cx="12" cy="8" r="6" />
+                    <path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11" />
+                  </svg>
+                </span>
+                <div class="docs-register-heading">
+                  <h3 class="docs-register-title">Certificate of Origin</h3>
+                  <span class="docs-register-role">Origin Verification</span>
+                </div>
+              </div>
+              <p class="docs-register-desc">
+                Origin declaration confirming where goods were produced or
+                manufactured to support applicable import and tariff rules.
+              </p>
+            </article>
+
+            <article class="docs-register-row">
+              <div class="docs-register-meta">
+                <span class="docs-icon" aria-hidden="true">
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.8"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <path
+                      d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"
+                    />
+                    <path d="M14 2v6h6" />
+                    <path d="M8 13h8" />
+                    <path d="M8 17h6" />
+                  </svg>
+                </span>
+                <div class="docs-register-heading">
+                  <h3 class="docs-register-title">
+                    Bill of Lading / Airway Bill
+                  </h3>
+                  <span class="docs-register-role">Carrier &amp; Release</span>
+                </div>
+              </div>
+              <p class="docs-register-desc">
+                Primary sea or air transport document serving as cargo receipt,
+                carriage reference and destination release record.
+              </p>
+            </article>
+          </div>
+
+          <!-- Two-Column Unboxed Advisory Strip -->
+          <div class="docs-advisory-strip" data-reveal>
+            <article class="docs-advisory-item">
+              <h3 class="docs-advisory-title">
+                Export and Import Documentation
+              </h3>
+              <p class="docs-advisory-desc">
+                Coordinating outbound and inbound document sets so commercial,
+                cargo and carrier records align across origin and destination
+                requirements.
+              </p>
+            </article>
+
+            <article class="docs-advisory-item">
+              <h3 class="docs-advisory-title">
+                Applicable Trade Documentation Guidance
+              </h3>
+              <p class="docs-advisory-desc">
+                Helping businesses review required commercial, transport and
+                origin paperwork prior to shipment dispatch.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- 8. Customs & Trade Compliance (Section 8) -->
+      <section
+        id="customs-compliance"
+        aria-label="Customs and Trade Compliance"
+      ></section>
+
+      <!-- 9. Quality Assurance (Section 9) -->
       <section
         id="quality-assurance"
         class="section-block qa-section"
@@ -1608,34 +1752,22 @@
         </div>
       </section>
 
-      <!-- 8. Documentation & Compliance (Section 7) -->
-      <section
-        id="documentation"
-        aria-label="Documentation and Compliance"
-      ></section>
-
-      <!-- 9. Customs & Trade Compliance (Section 8) -->
-      <section
-        id="customs-compliance"
-        aria-label="Customs and Trade Compliance"
-      ></section>
-
-      <!-- 10. Warehousing & Distribution (Section 12) -->
-      <section
-        id="warehousing"
-        aria-label="Warehousing and Distribution"
-      ></section>
-
-      <!-- 11. End-to-End Logistics Supply Chain Operations (Section 10) -->
+      <!-- 10. End-to-End Logistics Supply Chain Operations (Section 10) -->
       <section
         id="supply-chain"
         aria-label="End-to-End Logistics Supply Chain Operations"
       ></section>
 
-      <!-- 12. How Neon Global Trade Works (Section 11) -->
+      <!-- 11. How Neon Global Trade Works (Section 11) -->
       <section
         id="trade-process"
         aria-label="How Neon Global Trade Works"
+      ></section>
+
+      <!-- 12. Warehousing & Distribution (Section 12) -->
+      <section
+        id="warehousing"
+        aria-label="Warehousing and Distribution"
       ></section>
 
       <!-- 13. Global Buyers & Suppliers (Section 13) -->
